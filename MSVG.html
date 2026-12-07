@@ -160,7 +160,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <h3 id="preview-clan-name" class="font-mech text-xs sm:text-sm font-bold text-sky-300 truncate">Universal Century (EFSF)</h3>
-            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-[9px] font-hud uppercase text-slate-300 shrink-0">36 Cards</span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 border border-slate-700 text-[9px] font-hud uppercase text-slate-300 shrink-0">40 Cards • 20 Units</span>
           </div>
           <p id="preview-clan-desc" class="text-[11px] text-slate-400 truncate mt-0.5">Balanced federation mobile suits with tactical card draw and precision beam weaponry.</p>
         </div>
@@ -175,6 +175,9 @@
             <option value="WING">Enemy: Operation Meteor</option>
             <option value="TSA">Enemy: Three Ships Alliance</option>
             <option value="ZAFT">Enemy: ZAFT Forces</option>
+            <option value="GGUNDAM">Enemy: G-Gundam (FC)</option>
+            <option value="AGE">Enemy: Gundam AGE</option>
+            <option value="STARGAZER">Enemy: SEED Stargazer</option>
           </select>
           <button id="btn-start-game" class="px-5 py-1.5 rounded-lg bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-mech font-bold text-xs tracking-wider shadow-lg shadow-sky-500/30 border border-sky-300/40 transition active:scale-95">
             LAUNCH SORTIE ▶
@@ -596,13 +599,16 @@
       <!-- Search & Filter Controls -->
       <div class="p-2.5 bg-slate-900/95 border-b border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-2 shrink-0">
         <select id="encyc-clan-filter" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-hud focus:outline-none focus:border-amber-400">
-          <option value="ALL">All Factions (6 Clans • 96 Units)</option>
+          <option value="ALL">All Factions (9 Clans • 180 Units)</option>
           <option value="EFSF">Universal Century (EFSF)</option>
           <option value="ZEON">Principality of Zeon</option>
           <option value="CB">Celestial Being (00)</option>
           <option value="WING">Operation Meteor (Wing)</option>
           <option value="TSA">Three Ships Alliance (SEED)</option>
           <option value="ZAFT">ZAFT Forces (SEED Destiny)</option>
+          <option value="GGUNDAM">G-Gundam (Future Century)</option>
+          <option value="AGE">Gundam AGE (Advanced Gen)</option>
+          <option value="STARGAZER">Gundam SEED Stargazer</option>
         </select>
 
         <select id="encyc-skill-filter" class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-hud focus:outline-none focus:border-amber-400">
@@ -873,6 +879,82 @@
           <polygon points="37,48 48,52 38,56" fill="#ef4444"/>
           <polygon points="63,48 52,52 62,56" fill="#ef4444"/>
         </svg>`,
+        godgundam: `<svg viewBox="0 0 100 100" class="w-full h-full">
+          <rect width="100" height="100" fill="#261205"/>
+          <circle cx="50" cy="50" r="38" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8 4"/>
+          <polygon points="50,10 22,34 30,40 50,22 70,40 78,34" fill="#facc15"/>
+          <polygon points="34,36 66,36 61,78 50,88 39,78" fill="#f8fafc"/>
+          <polygon points="37,48 48,52 38,56" fill="#ef4444"/>
+          <polygon points="63,48 52,52 62,56" fill="#ef4444"/>
+          <circle cx="50" cy="66" r="6" fill="#f97316"/>
+        </svg>`,
+        mastergundam: `<svg viewBox="0 0 100 100" class="w-full h-full">
+          <rect width="100" height="100" fill="#170924"/>
+          <polygon points="50,8 18,32 30,38 50,20 70,38 82,32" fill="#e11d48"/>
+          <polygon points="32,34 68,34 62,80 50,90 38,80" fill="#312e81" stroke="#a855f7" stroke-width="1.5"/>
+          <polygon points="36,48 48,52 37,56" fill="#facc15"/>
+          <polygon points="64,48 52,52 63,56" fill="#facc15"/>
+        </svg>`,
+        age1: `<svg viewBox="0 0 100 100" class="w-full h-full">
+          <rect width="100" height="100" fill="#0b1b32"/>
+          <polygon points="50,12 24,34 32,40 50,24 68,40 76,34" fill="#facc15"/>
+          <polygon points="34,36 66,36 62,78 50,88 38,78" fill="#f8fafc" stroke="#2563eb" stroke-width="1.5"/>
+          <polygon points="37,48 48,52 38,56" fill="#22c55e"/>
+          <polygon points="63,48 52,52 62,56" fill="#22c55e"/>
+          <polygon points="44,64 56,64 50,74" fill="#22c55e"/>
+        </svg>`,
+        agefx: `<svg viewBox="0 0 100 100" class="w-full h-full">
+          <rect width="100" height="100" fill="#08242b"/>
+          <polygon points="14,26 24,20 22,40" fill="#22d3ee"/>
+          <polygon points="86,26 76,20 78,40" fill="#22d3ee"/>
+          <polygon points="50,12 24,34 32,40 50,24 68,40 76,34" fill="#facc15"/>
+          <polygon points="35,36 65,36 61,78 50,88 39,78" fill="#f8fafc"/>
+          <polygon points="37,48 48,52 38,56" fill="#06b6d4"/>
+          <polygon points="63,48 52,52 62,56" fill="#06b6d4"/>
+        </svg>`,
+        stargazer: `<svg viewBox="0 0 100 100" class="w-full h-full">
+          <rect width="100" height="100" fill="#0c1428"/>
+          <circle cx="50" cy="50" r="36" fill="none" stroke="#fde047" stroke-width="3"/>
+          <circle cx="50" cy="50" r="29" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+          <polygon points="36,34 64,34 60,76 50,86 40,76" fill="#f8fafc"/>
+          <polygon points="36,46 64,46 60,54 40,54" fill="#0284c7"/>
+        </svg>`,
+        strikecoir: `<svg viewBox="0 0 100 100" class="w-full h-full">
+          <rect width="100" height="100" fill="#111118"/>
+          <polygon points="50,12 22,34 30,40 50,24 70,40 78,34" fill="#facc15"/>
+          <polygon points="34,36 66,36 62,78 50,88 38,78" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+          <polygon points="37,48 48,52 38,56" fill="#f43f5e"/>
+          <polygon points="63,48 52,52 62,56" fill="#f43f5e"/>
+        </svg>`,
+        hyakushiki: `<svg viewBox="0 0 100 100" class="w-full h-full">
+          <rect width="100" height="100" fill="#231a06"/>
+          <polygon points="50,12 22,34 30,40 50,24 70,40 78,34" fill="#fef08a"/>
+          <polygon points="34,36 66,36 62,78 50,88 38,78" fill="#eab308" stroke="#fef08a" stroke-width="1.5"/>
+          <rect x="35" y="48" width="30" height="7" rx="2" fill="#090d16"/>
+          <line x1="38" y1="51.5" x2="62" y2="51.5" stroke="#ef4444" stroke-width="2.5"/>
+        </svg>`,
+        kshatriya: `<svg viewBox="0 0 100 100" class="w-full h-full">
+          <rect width="100" height="100" fill="#062318"/>
+          <ellipse cx="18" cy="48" rx="10" ry="26" fill="#15803d" stroke="#4ade80" stroke-width="1.5"/>
+          <ellipse cx="82" cy="48" rx="10" ry="26" fill="#15803d" stroke="#4ade80" stroke-width="1.5"/>
+          <polygon points="36,34 64,34 60,78 50,86 40,78" fill="#166534"/>
+          <circle cx="50" cy="50" r="5" fill="#f43f5e"/>
+        </svg>`,
+        seravee: `<svg viewBox="0 0 100 100" class="w-full h-full">
+          <rect width="100" height="100" fill="#1b1408"/>
+          <rect x="22" y="24" width="56" height="54" rx="8" fill="#334155" stroke="#facc15" stroke-width="2"/>
+          <polygon points="34,42 66,42 62,72 38,72" fill="#f8fafc"/>
+          <polygon points="38,50 48,54 38,58" fill="#22d3ee"/>
+          <polygon points="62,50 52,54 62,58" fill="#22d3ee"/>
+        </svg>`,
+        astrayred: `<svg viewBox="0 0 100 100" class="w-full h-full">
+          <rect width="100" height="100" fill="#240a0e"/>
+          <polygon points="50,10 20,34 30,40 50,22 70,40 80,34" fill="#facc15"/>
+          <polygon points="34,36 66,36 62,78 50,88 38,78" fill="#f8fafc" stroke="#ef4444" stroke-width="2"/>
+          <polygon points="37,48 48,52 38,56" fill="#22c55e"/>
+          <polygon points="63,48 52,52 62,56" fill="#22c55e"/>
+          <line x1="16" y1="82" x2="84" y2="18" stroke="#e2e8f0" stroke-width="3"/>
+        </svg>`,
         generic: `<svg viewBox="0 0 100 100" class="w-full h-full">
           <rect width="100" height="100" fill="#0f172a"/>
           <polygon points="50,14 24,36 76,36" fill="${accent}"/>
@@ -885,7 +967,7 @@
     }
 
     /* ============================================================================
-       3. CLAN DEFINITIONS & UNIQUE CARDS (6 CLANS • 96 CARDS • 36-CARD DECK)
+       3. CLAN DEFINITIONS & UNIQUE CARDS (9 CLANS • 144 CARDS • 36-CARD DECK)
     ============================================================================ */
     const CLANS = {
       EFSF: {
@@ -907,12 +989,20 @@
             skillType: 'AUTO', skillText: '[AUTO](RC): When this unit boosts your Vanguard, if you have 4+ cards in hand, the boosted unit gets +3000 Power.' },
           { code: 'EF-04', name: 'White Base Anti-Beam Field', grade: 1, power: 6000, shield: 0, crit: 1, count: 3, isSentinel: true, art: 'generic',
             skillType: 'SENTINEL', skillText: '[SENTINEL] Perfect Guard: Discard 1 card from hand to nullify the attack, and Draw 1 card if you have 3+ Damage.' },
+          { code: 'EF-12', name: 'RGM-96X Jesta Cannon', grade: 1, power: 6000, shield: 5000, crit: 1, count: 1, art: 'unicorn',
+            skillType: 'ACT', skillText: '[ACT](RC): [Put this unit into Soul] Counter Charge 1 and give 1 unit +3000 Power!' },
           { code: 'EF-05', name: 'RX-77-2 Guncannon', grade: 2, power: 9000, shield: 5000, crit: 1, count: 3, art: 'generic',
             skillType: 'INTERCEPT', skillText: '[INTERCEPT] Mid-Range Barrage: Intercepts from front-row RC with +2000 Shield (7000 total).' },
           { code: 'EF-06', name: 'MSZ-006 Zeta Gundam', grade: 2, power: 9000, shield: 5000, crit: 1, count: 3, art: 'zeta',
             skillType: 'AUTO', skillText: '[AUTO](VC/RC): When this unit attacks, if you have 4 or more cards in hand, it gets +3000 Power.' },
           { code: 'EF-07', name: 'MSZ-010 ZZ Gundam', grade: 2, power: 8000, shield: 5000, crit: 1, count: 2, art: 'zeta',
             skillType: 'ACT', skillText: '[ACT](RC): [Counter Blast 1] Retire 1 enemy back-row Rear-guard and this unit gets +2000 Power.' },
+          { code: 'EF-13', name: 'MSN-00100 Hyaku Shiki', grade: 2, power: 9000, shield: 5000, crit: 1, count: 1, art: 'hyakushiki',
+            skillType: 'AUTO', skillText: '[AUTO](RC): Mega Bazooka Launcher — when placed on RC, Draw 1 card if you have 3 or fewer cards in hand!' },
+          { code: 'EF-14', name: 'RX-93-v2 Hi-Nu Gundam', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'nu',
+            skillType: 'AUTO', skillText: '[AUTO](VC) Hyper Mega Bazooka: When this unit attacks, [Counter Blast 2] to re-stand 1 Rear-guard, Draw 1, & get +4000 Power!' },
+          { code: 'EF-15', name: 'RX-105 Xi Gundam', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'nu',
+            skillType: 'ACT', skillText: '[ACT](VC) Funnel Missile Volley: [Counter Blast 2] Retire 1 enemy RC, +6000 Power & +1 Critical!' },
           { code: 'EF-08', name: 'RX-78-2 Gundam', grade: 3, power: 11000, shield: 0, crit: 1, count: 2, art: 'rx78',
             skillType: 'ACT', skillText: '[ACT](VC) Last Shooting: [Counter Blast 2] +5000 Power, +1 Critical, and opponent cannot Intercept this turn.' },
           { code: 'EF-09', name: 'RX-93 Nu Gundam', grade: 3, power: 11000, shield: 0, crit: 1, count: 2, art: 'nu',
@@ -951,12 +1041,20 @@
             skillType: 'ACT', skillText: '[ACT](RC): [Counter Blast 1 & Retire this unit] Retire 1 enemy back-row Rear-guard!' },
           { code: 'ZN-04', name: 'Psycommu Jamming Field', grade: 1, power: 6000, shield: 0, crit: 1, count: 3, isSentinel: true, art: 'sazabi',
             skillType: 'SENTINEL', skillText: '[SENTINEL] Perfect Guard: Discard 1 card to nullify attack, and give the enemy Vanguard -3000 Power.' },
+          { code: 'ZN-12', name: 'MS-18E Kampfer', grade: 1, power: 6000, shield: 5000, crit: 1, count: 1, art: 'zaku',
+            skillType: 'ACT', skillText: '[ACT](RC): Chain Mine Ambush — [Retire this unit] Give enemy VC -4000 Power this turn!' },
           { code: 'ZN-05', name: 'MS-07B Gouf (Ramba Ral)', grade: 2, power: 9000, shield: 5000, crit: 1, count: 3, art: 'zaku',
             skillType: 'AUTO', skillText: '[AUTO](VC/RC): When placed on field, [Counter Blast 1] to retire 1 enemy front-row Rear-guard!' },
           { code: 'ZN-06', name: 'MS-06S Char\'s Zaku II', grade: 2, power: 9000, shield: 5000, crit: 1, count: 3, art: 'sazabi',
             skillType: 'AUTO', skillText: '[AUTO](VC/RC): Red Comet Speed — gains +3000 Power during any turn an enemy Rear-guard was retired.' },
           { code: 'ZN-07', name: 'MS-14S Gelgoog Commander', grade: 2, power: 9000, shield: 5000, crit: 1, count: 2, art: 'sinanju',
             skillType: 'INTERCEPT', skillText: '[INTERCEPT] Beam Naginata Parry: Intercepts with +2000 Shield (7000 total).' },
+          { code: 'ZN-13', name: 'AMS-129 Geara Zulu (Angelo)', grade: 2, power: 8000, shield: 5000, crit: 1, count: 1, art: 'sinanju',
+            skillType: 'ACT', skillText: '[ACT](RC): [Counter Blast 1] Retire 1 enemy front-row Rear-guard!' },
+          { code: 'ZN-14', name: 'NZ-666 Kshatriya', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'kshatriya',
+            skillType: 'ACT', skillText: '[ACT](VC) Four-Wing Binder Barrage: [Counter Blast 2] Retire up to 2 enemy Rear-guards & give enemy VC -3000 Power!' },
+          { code: 'ZN-15', name: 'MSN-02 Zeong', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'qubeley',
+            skillType: 'AUTO', skillText: '[AUTO](VC) All-Range Psycommu: When this unit attacks, [Counter Blast 2] to re-stand 1 Rear-guard and give enemy VC -3000 Power!' },
           { code: 'ZN-08', name: 'MSN-04 Sazabi', grade: 3, power: 11000, shield: 0, crit: 1, count: 2, art: 'sazabi',
             skillType: 'ACT', skillText: '[ACT](VC) Funnel Annihilation: [Counter Blast 2] Retire up to 2 enemy Rear-guards and get +3000 Power!' },
           { code: 'ZN-09', name: 'MSN-06S Sinanju', grade: 3, power: 11000, shield: 0, crit: 1, count: 2, art: 'sinanju',
@@ -995,12 +1093,20 @@
             skillType: 'ACT', skillText: '[ACT](RC): [Soul Blast 2] Draw 1 card and give your Vanguard +2000 Power.' },
           { code: 'CB-04', name: 'Ptolemaios GN Field', grade: 1, power: 6000, shield: 0, crit: 1, count: 3, isSentinel: true, art: 'qant',
             skillType: 'SENTINEL', skillText: '[SENTINEL] Perfect Guard: Discard 1 card to nullify attack, and Soul Charge 1.' },
+          { code: 'CB-12', name: 'GN-004 Gundam Nadleeh', grade: 1, power: 6000, shield: 5000, crit: 1, count: 1, art: 'seravee',
+            skillType: 'ACT', skillText: '[ACT](RC): Trial System — [Put this unit into Soul] Soul Charge 2 and give VC +3000 Power!' },
           { code: 'CB-05', name: 'GN-005 Gundam Virtue', grade: 2, power: 9000, shield: 5000, crit: 1, count: 3, art: 'exia',
             skillType: 'INTERCEPT', skillText: '[INTERCEPT] GN Bazooka Guard: Intercepts with +5000 Shield (10000 total) if you have 2+ Soul!' },
           { code: 'CB-06', name: 'GN-001 Gundam Exia', grade: 2, power: 9000, shield: 5000, crit: 1, count: 3, art: 'exia',
             skillType: 'AUTO', skillText: '[AUTO](VC/RC): Seven Swords — gets +1000 Power for every card in your Soul when attacking!' },
           { code: 'CB-07', name: 'GN-006 Cherudim Gundam', grade: 2, power: 8000, shield: 5000, crit: 1, count: 2, art: 'raiser',
             skillType: 'ACT', skillText: '[ACT](RC): [Counter Blast 1 & Soul Blast 1] Retire 1 enemy Rear-guard.' },
+          { code: 'CB-13', name: 'GN-008 Seravee Gundam', grade: 2, power: 9000, shield: 5000, crit: 1, count: 1, art: 'seravee',
+            skillType: 'AUTO', skillText: '[AUTO](RC): Hyper Burst — when placed on RC, Soul Charge 2!' },
+          { code: 'CB-14', name: 'GN-011 Gundam Harute', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'raiser',
+            skillType: 'AUTO', skillText: '[AUTO](VC) Marute Mode: When this unit attacks, [Counter Blast 2] to re-stand up to 2 Rear-guards & Soul Charge 1!' },
+          { code: 'CB-15', name: 'GN-001REII Gundam Exia Repair II', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'exia',
+            skillType: 'ACT', skillText: '[ACT](VC) GN Sword Kai: [Soul Blast 2] +7000 Power, +1 Critical, & seals enemy Intercepts!' },
           { code: 'CB-08', name: 'GN-0000+GNR-010 00 Raiser', grade: 3, power: 11000, shield: 0, crit: 1, count: 2, art: 'raiser',
             skillType: 'AUTO', skillText: '[AUTO](VC) Trans-Am Raiser: When this unit attacks, [Counter Blast 2] to re-stand ALL your Rear-guards and get +3000 Power!' },
           { code: 'CB-09', name: 'GNT-0000 00 Qan[T]', grade: 3, power: 11000, shield: 0, crit: 1, count: 2, art: 'qant',
@@ -1039,12 +1145,20 @@
             skillType: 'AUTO', skillText: '[AUTO](RC): Super Vernier — when placed on RC, this unit gets +3000 Power this turn.' },
           { code: 'WG-04', name: 'Mercurius Planet Defensors', grade: 1, power: 6000, shield: 0, crit: 1, count: 3, isSentinel: true, art: 'wingzero',
             skillType: 'SENTINEL', skillText: '[SENTINEL] Perfect Guard: Discard 1 card to nullify attack, and give VC +3000 Power.' },
+          { code: 'WG-12', name: 'Vayeate Beam Cannon', grade: 1, power: 6000, shield: 5000, crit: 1, count: 1, art: 'wingzero',
+            skillType: 'ACT', skillText: '[ACT](RC): [Rest this unit] Give 1 front-row unit +4000 Power this turn!' },
           { code: 'WG-05', name: 'XXXG-01S Shenlong Gundam', grade: 2, power: 9000, shield: 5000, crit: 1, count: 3, art: 'wingzero',
             skillType: 'INTERCEPT', skillText: '[INTERCEPT] Dragon Fang Guard: Intercepts with +2000 Shield (7000 total).' },
           { code: 'WG-06', name: 'XXXG-01D Gundam Deathscythe', grade: 2, power: 9000, shield: 5000, crit: 1, count: 3, art: 'epyon',
             skillType: 'AUTO', skillText: '[AUTO](VC/RC): Hyper Jammer — gains +4000 Power when attacking if you have 3 or more Damage!' },
           { code: 'WG-07', name: 'XXXG-01S2 Altron Gundam', grade: 2, power: 8000, shield: 5000, crit: 1, count: 2, art: 'wingzero',
             skillType: 'ACT', skillText: '[ACT](RC): [Counter Blast 1] Retire 1 enemy front-row Rear-guard.' },
+          { code: 'WG-13', name: 'XXXG-01H2 Heavyarms Custom', grade: 2, power: 9000, shield: 5000, crit: 1, count: 1, art: 'wingzero',
+            skillType: 'AUTO', skillText: '[AUTO](VC/RC): Double Gatling — gains +4000 Power when attacking if you have 3+ Damage!' },
+          { code: 'WG-14', name: 'XXXG-00W0 Wing Zero (EW Angel)', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'wingzero',
+            skillType: 'AUTO', skillText: '[AUTO](VC) Rolling Buster Rifle: When this unit attacks, [Counter Blast 2] to retire all enemy front-row RCs & re-stand 1 ally RC!' },
+          { code: 'WG-15', name: 'XXXG-01SR2 Sandrock Custom', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'wingzero',
+            skillType: 'ACT', skillText: '[ACT](VC) Maganac Command: [Counter Blast 1] Draw 1 card & give your entire front row +4000 Power!' },
           { code: 'WG-08', name: 'XXXG-00W0 Wing Gundam Zero', grade: 3, power: 11000, shield: 0, crit: 1, count: 2, art: 'wingzero',
             skillType: 'ACT', skillText: '[ACT](VC) Twin Buster Rifle: [Counter Blast 2] Retire ALL enemy front-row Rear-guards & get +3000 Power!' },
           { code: 'WG-09', name: 'OZ-13MS Gundam Epyon', grade: 3, power: 11000, shield: 0, crit: 1, count: 2, art: 'epyon',
@@ -1083,12 +1197,20 @@
             skillType: 'ACT', skillText: '[ACT](RC): [Rest this unit] Give your Vanguard +3000 Power this turn.' },
           { code: 'SA-04', name: 'Archangel Lohengrin Barrier', grade: 1, power: 6000, shield: 0, crit: 1, count: 3, isSentinel: true, art: 'freedom',
             skillType: 'SENTINEL', skillText: '[SENTINEL] Perfect Guard: Discard 1 card to nullify attack, and Draw 1 card!' },
+          { code: 'SA-12', name: 'FX-550 Skygrasper', grade: 1, power: 6000, shield: 5000, crit: 1, count: 1, art: 'freedom',
+            skillType: 'ACT', skillText: '[ACT](RC): Striker Pack Delivery — [Put this unit into Soul] Counter Charge 1 and give VC +3000 Power!' },
           { code: 'SA-05', name: 'GAT-X303 Aegis Gundam', grade: 2, power: 9000, shield: 5000, crit: 1, count: 3, art: 'justice',
             skillType: 'INTERCEPT', skillText: '[INTERCEPT] Scylla Shield: Intercepts with +2000 Shield (7000 total).' },
           { code: 'SA-06', name: 'GAT-X105 Aile Strike Gundam', grade: 2, power: 9000, shield: 5000, crit: 1, count: 3, art: 'freedom',
             skillType: 'AUTO', skillText: '[AUTO](VC/RC): SEED Factor — gains +5000 Power when attacking if you have 3 or more Damage!' },
           { code: 'SA-07', name: 'GAT-X103 Buster Gundam', grade: 2, power: 8000, shield: 5000, crit: 1, count: 2, art: 'freedom',
             skillType: 'ACT', skillText: '[ACT](RC): [Counter Blast 1] Give 1 enemy front-row unit -4000 Power this turn!' },
+          { code: 'SA-13', name: 'MBF-P02 Astray Red Frame', grade: 2, power: 9000, shield: 5000, crit: 1, count: 1, art: 'astrayred',
+            skillType: 'AUTO', skillText: '[AUTO](VC/RC): Gerbera Straight — gains +4000 Power when attacking if you have 3+ Damage!' },
+          { code: 'SA-14', name: 'ZGMF-X10A Freedom Gundam', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'freedom',
+            skillType: 'AUTO', skillText: '[AUTO](VC) Multi-Lock Meteor: When this unit attacks, [Counter Blast 2] to retire 1 enemy RC & re-stand 1 ally RC!' },
+          { code: 'SA-15', name: 'GAT-X105+AQM/E-YM1 Perfect Strike', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'freedom',
+            skillType: 'ACT', skillText: '[ACT](VC) Multiple Assault Striker: [Counter Blast 2] +6000 Power, +1 Critical, & Draw 1 card!' },
           { code: 'SA-08', name: 'ZGMF-X20A Strike Freedom', grade: 3, power: 11000, shield: 0, crit: 1, count: 2, art: 'freedom',
             skillType: 'ACT', skillText: '[ACT](VC) HiMAT Full Burst: [Counter Blast 2] Retire 1 enemy Rear-guard, Draw 1, Counter Charge 1, & +4000 Power!' },
           { code: 'SA-09', name: 'ZGMF-X09A Justice Gundam', grade: 3, power: 11000, shield: 0, crit: 1, count: 2, art: 'justice',
@@ -1127,12 +1249,20 @@
             skillType: 'ACT', skillText: '[ACT](RC): [Put this unit into Soul] Draw 1 card!' },
           { code: 'ZF-04', name: 'Minerva Tannhauser Deflector', grade: 1, power: 6000, shield: 0, crit: 1, count: 3, isSentinel: true, art: 'destiny',
             skillType: 'SENTINEL', skillText: '[SENTINEL] Perfect Guard: Discard 1 card to nullify attack, and retire 1 enemy back-row Rear-guard!' },
+          { code: 'ZF-12', name: 'ZGMF-1000 ZAKU Warrior (Lunamaria)', grade: 1, power: 7000, shield: 5000, crit: 1, count: 1, art: 'zaku',
+            skillType: 'AUTO', skillText: '[AUTO](RC): When placed on RC, Soul Charge 1 and Draw 1 card if you have 3+ Soul!' },
           { code: 'ZF-05', name: 'ZGMF-1000/A1 Gunner ZAKU Warrior', grade: 2, power: 9000, shield: 5000, crit: 1, count: 3, art: 'zaku',
             skillType: 'INTERCEPT', skillText: '[INTERCEPT] Orthros Guard: Intercepts with +2000 Shield (7000 total).' },
           { code: 'ZF-06', name: 'ZGMF-X56S/a Force Impulse', grade: 2, power: 9000, shield: 5000, crit: 1, count: 3, art: 'destiny',
             skillType: 'AUTO', skillText: '[AUTO](VC/RC): Silhouette Change — gains +3000 Power when attacking if you have 2+ Soul!' },
           { code: 'ZF-07', name: 'ZGMF-2000 GOUF Ignited', grade: 2, power: 8000, shield: 5000, crit: 1, count: 2, art: 'zaku',
             skillType: 'ACT', skillText: '[ACT](RC): [Counter Blast 1 & Put this unit into Soul] Draw 1 card & give VC +4000 Power!' },
+          { code: 'ZF-13', name: 'ZGMF-X56S/b Sword Impulse', grade: 2, power: 9000, shield: 5000, crit: 1, count: 1, art: 'astrayred',
+            skillType: 'AUTO', skillText: '[AUTO](VC/RC): Excalibur Anti-Ship — gains +4000 Power when attacking if you have 3+ Soul!' },
+          { code: 'ZF-14', name: 'ZGMF-X56S/g Blast Impulse', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'destiny',
+            skillType: 'ACT', skillText: '[ACT](VC) Kerberos Cannon Volley: [Counter Blast 2] Retire up to 2 enemy Rear-guards & get +5000 Power!' },
+          { code: 'ZF-15', name: 'ZGMF-X31S Abyss Gundam', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'legend',
+            skillType: 'AUTO', skillText: '[AUTO](VC) Callidus Assault: When this unit attacks, [Soul Blast 2] to re-stand 1 Rear-guard & give front row +3000 Power!' },
           { code: 'ZF-08', name: 'ZGMF-X42S Destiny Gundam', grade: 3, power: 11000, shield: 0, crit: 1, count: 2, art: 'destiny',
             skillType: 'ACT', skillText: '[ACT](VC) Wings of Light: [Counter Blast 2] +7000 Power, +1 Critical, & opponent cannot Intercept!' },
           { code: 'ZF-09', name: 'ZGMF-X666S Legend Gundam', grade: 3, power: 11000, shield: 0, crit: 1, count: 2, art: 'legend',
@@ -1148,6 +1278,162 @@
           { code: 'ZF-T3', name: 'Rey Za Burrel (DRAGOON Sync)', grade: 0, power: 5000, shield: 10000, crit: 1, count: 2, trigger: 'STAND', art: 'legend',
             skillType: 'TRIGGER', skillText: '[STAND TRIGGER] Re-stand 1 rested Rear-guard and give 1 unit +5000 Power.' },
           { code: 'ZF-T4', name: 'Lunamaria Hawke (Support Fire)', grade: 0, power: 5000, shield: 10000, crit: 1, count: 2, trigger: 'HEAL', art: 'zaku',
+            skillType: 'TRIGGER', skillText: '[HEAL TRIGGER] Recover 1 Damage (if Damage >= Enemy) and give 1 unit +5000 Power.' }
+        ]
+      },
+
+      GGUNDAM: {
+        id: 'GGUNDAM',
+        name: 'G-Gundam (Future Century)',
+        shortName: 'G-GUNDAM',
+        themeColor: '#f59e0b',
+        accentColor: '#ef4444',
+        badgeBg: 'bg-amber-500/20 border-amber-400/50 text-amber-300',
+        desc: 'Gundam Fight martial artists unleashing Hyper Mode power spikes, Sekiha Tenkyoken crits, and Shuffle Alliance re-stands.',
+        cards: [
+          { code: 'GG-00', name: 'Core Lander (Domon Kasshu)', grade: 0, power: 5000, shield: 10000, crit: 1, count: 1, isStarter: true, art: 'godgundam',
+            skillType: 'AUTO', skillText: '[AUTO] Forerunner & Shining Finger: When rode upon, move to RC and give your new VC +3000 Power!' },
+          { code: 'GG-01', name: 'GF13-006NA Gundam Maxter', grade: 1, power: 7000, shield: 5000, crit: 1, count: 3, art: 'godgundam',
+            skillType: 'AUTO', skillText: '[AUTO](RC): Burning Punch — when boosting a unit with 11000+ Power, boosted unit gets +3000 Power!' },
+          { code: 'GG-02', name: 'GF13-009NF Gundam Rose', grade: 1, power: 7000, shield: 5000, crit: 1, count: 2, art: 'generic',
+            skillType: 'AUTO', skillText: '[AUTO](RC): Rose Bits — when placed on RC, give 1 enemy front-row unit -2000 Power this turn.' },
+          { code: 'GG-03', name: 'GF13-021NG Gundam Spiegel', grade: 1, power: 6000, shield: 5000, crit: 1, count: 2, art: 'mastergundam',
+            skillType: 'ACT', skillText: '[ACT](RC): [Put this unit into Soul] Give your Vanguard +4000 Power this turn!' },
+          { code: 'GG-04', name: 'Shining Finger Guard', grade: 1, power: 6000, shield: 0, crit: 1, count: 3, isSentinel: true, art: 'godgundam',
+            skillType: 'SENTINEL', skillText: '[SENTINEL] Perfect Guard: Discard 1 card to nullify attack, and give your VC +3000 Power!' },
+          { code: 'GG-12', name: 'GF13-002NGR Zeus Gundam', grade: 1, power: 7000, shield: 5000, crit: 1, count: 1, art: 'generic',
+            skillType: 'AUTO', skillText: '[AUTO](RC): Chariot Charge — when boosting, boosted unit gets +3000 Power if you have 3+ Damage!' },
+          { code: 'GG-05', name: 'GF13-013NR Bolt Gundam', grade: 2, power: 9000, shield: 5000, crit: 1, count: 3, art: 'generic',
+            skillType: 'INTERCEPT', skillText: '[INTERCEPT] Graviton Hammer Block: Intercepts with +3000 Shield (8000 total)!' },
+          { code: 'GG-06', name: 'GF13-011NC Dragon Gundam', grade: 2, power: 9000, shield: 5000, crit: 1, count: 3, art: 'godgundam',
+            skillType: 'AUTO', skillText: '[AUTO](VC/RC): Shin Ryuusei Kochouken — gains +4000 Power when attacking if your VC has 14000+ Power!' },
+          { code: 'GG-07', name: 'GF13-050NSW Nobel Gundam', grade: 2, power: 8000, shield: 5000, crit: 1, count: 2, art: 'godgundam',
+            skillType: 'ACT', skillText: '[ACT](RC): [Counter Blast 1] Berserker Mode — gains +5000 Power this turn!' },
+          { code: 'GG-13', name: 'GF13-026ND Mermaid Gundam', grade: 2, power: 9000, shield: 5000, crit: 1, count: 1, art: 'generic',
+            skillType: 'AUTO', skillText: '[AUTO](RC): Trident Rush — gains +3000 Power when attacking if your VC has 14000+ Power!' },
+          { code: 'GG-14', name: 'GF13-003NEL John Bull Gundam', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'generic',
+            skillType: 'ACT', skillText: '[ACT](VC) Sniper Rifle Precision: [Counter Blast 1] Retire 1 enemy back-row RC & get +5000 Power!' },
+          { code: 'GG-15', name: 'JDG-009X Grand Gundam', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'mastergundam',
+            skillType: 'ACT', skillText: '[ACT](VC) Four Heavenly Kings: [Counter Blast 2] +7000 Power, +1 Critical, & seals enemy Sentinels!' },
+          { code: 'GG-08', name: 'GF13-017NJII God Gundam', grade: 3, power: 11000, shield: 0, crit: 1, count: 2, art: 'godgundam',
+            skillType: 'ACT', skillText: '[ACT](VC) Sekiha Tenkyoken: [Counter Blast 2] +8000 Power, +1 Critical, & seals enemy Intercepts!' },
+          { code: 'GG-09', name: 'GF13-001NHII Master Gundam', grade: 3, power: 11000, shield: 0, crit: 1, count: 2, art: 'mastergundam',
+            skillType: 'ACT', skillText: '[ACT](VC) Darkness Finger: [Counter Blast 2] Retire 1 enemy Rear-guard, +6000 Power & +1 Critical!' },
+          { code: 'GG-10', name: 'GF13-017NJ Shining Gundam', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'godgundam',
+            skillType: 'AUTO', skillText: '[AUTO](VC) Super Mode Rush: When this unit attacks, [Counter Blast 2] to re-stand 1 Rear-guard with +5000 Power!' },
+          { code: 'GG-11', name: 'JDG-00X Devil Gundam', grade: 3, power: 10000, shield: 0, crit: 1, count: 1, art: 'mastergundam',
+            skillType: 'ACT', skillText: '[ACT](VC) DG Cell Regeneration: [Soul Blast 1] Retire 1 enemy front-row RC & get +5000 Power!' },
+          { code: 'GG-T1', name: 'Domon Kasshu (King of Hearts)', grade: 0, power: 5000, shield: 10000, crit: 1, count: 4, trigger: 'CRITICAL', art: 'godgundam',
+            skillType: 'TRIGGER', skillText: '[CRITICAL TRIGGER] Assign +5000 Power to 1 unit and +1 Critical to 1 unit!' },
+          { code: 'GG-T2', name: 'Rain Mikamura (Mobile Trace)', grade: 0, power: 5000, shield: 5000, crit: 1, count: 3, trigger: 'DRAW', art: 'generic',
+            skillType: 'TRIGGER', skillText: '[DRAW TRIGGER] Draw 1 card, and give 1 unit +5000 Power.' },
+          { code: 'GG-T3', name: 'Master Asia (Undefeated East)', grade: 0, power: 5000, shield: 10000, crit: 1, count: 2, trigger: 'STAND', art: 'mastergundam',
+            skillType: 'TRIGGER', skillText: '[STAND TRIGGER] Re-stand 1 rested Rear-guard and give 1 unit +5000 Power.' },
+          { code: 'GG-T4', name: 'Allenby Beardsley (Team Spirit)', grade: 0, power: 5000, shield: 10000, crit: 1, count: 2, trigger: 'HEAL', art: 'generic',
+            skillType: 'TRIGGER', skillText: '[HEAL TRIGGER] Recover 1 Damage (if Damage >= Enemy) and give 1 unit +5000 Power.' }
+        ]
+      },
+
+      AGE: {
+        id: 'AGE',
+        name: 'Gundam AGE (Advanced Gen)',
+        shortName: 'AGE',
+        themeColor: '#3b82f6',
+        accentColor: '#22c55e',
+        badgeBg: 'bg-blue-500/20 border-emerald-400/50 text-emerald-200',
+        desc: 'Three-generation X-Rounder evolution with AGE System card draw, Soul evolution, and C-Funnel re-stand combos.',
+        cards: [
+          { code: 'AG-00', name: 'AGE Device (Flit Asuno)', grade: 0, power: 5000, shield: 10000, crit: 1, count: 1, isStarter: true, art: 'age1',
+            skillType: 'AUTO', skillText: '[AUTO] Forerunner & AGE Builder: When rode upon, move to RC, Soul Charge 1, and Draw 1 card!' },
+          { code: 'AG-01', name: 'RGE-B790 Genoace Custom', grade: 1, power: 7000, shield: 5000, crit: 1, count: 3, art: 'age1',
+            skillType: 'AUTO', skillText: '[AUTO](RC): White Wolf Support — when boosting your Vanguard, Draw 1 card if you have 3 or fewer cards in hand!' },
+          { code: 'AG-02', name: 'WMS-GEX1 G-Exes', grade: 1, power: 7000, shield: 5000, crit: 1, count: 2, art: 'age1',
+            skillType: 'AUTO', skillText: '[AUTO](RC): When placed on RC, Soul Charge 1 and give 1 unit +2000 Power.' },
+          { code: 'AG-03', name: 'RGE-G1100 Adele', grade: 1, power: 6000, shield: 5000, crit: 1, count: 2, art: 'age1',
+            skillType: 'ACT', skillText: '[ACT](RC): [Counter Blast 1 & Rest this unit] Draw 1 card and Counter Charge 1 if Soul >= 3.' },
+          { code: 'AG-04', name: 'Diva Photon Ring Shield', grade: 1, power: 6000, shield: 0, crit: 1, count: 3, isSentinel: true, art: 'agefx',
+            skillType: 'SENTINEL', skillText: '[SENTINEL] Perfect Guard: Discard 1 card to nullify attack, and Soul Charge 1.' },
+          { code: 'AG-12', name: 'RGE-G2100 Clanche Custom', grade: 1, power: 7000, shield: 5000, crit: 1, count: 1, art: 'agefx',
+            skillType: 'AUTO', skillText: '[AUTO](RC): Seric Squad — when boosting, boosted unit gets +2000 Power if you have 3+ Soul!' },
+          { code: 'AG-05', name: 'AGE-1T Gundam AGE-1 Titus', grade: 2, power: 9000, shield: 5000, crit: 1, count: 3, art: 'age1',
+            skillType: 'INTERCEPT', skillText: '[INTERCEPT] Beam Lariat Guard: Intercepts with +3000 Shield (8000 total)!' },
+          { code: 'AG-06', name: 'AGE-1S Gundam AGE-1 Spallow', grade: 2, power: 9000, shield: 5000, crit: 1, count: 3, art: 'age1',
+            skillType: 'AUTO', skillText: '[AUTO](VC/RC): Shiguru Blade — gains +3000 Power when attacking if you have 3+ Soul!' },
+          { code: 'AG-07', name: 'AGE-2DB Gundam AGE-2 Double Bullet', grade: 2, power: 8000, shield: 5000, crit: 1, count: 2, art: 'agefx',
+            skillType: 'ACT', skillText: '[ACT](RC): [Counter Blast 1] Twin Dodds Cannon — retire 1 enemy front-row Rear-guard!' },
+          { code: 'AG-13', name: 'AGE-3F Gundam AGE-3 Fortress', grade: 2, power: 9000, shield: 5000, crit: 1, count: 1, art: 'agefx',
+            skillType: 'AUTO', skillText: '[AUTO](RC): SigMaxiss Cannon — gains +4000 Power when attacking if you have 4+ Soul!' },
+          { code: 'AG-14', name: 'AGE-2 Gundam AGE-2 Normal', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'agefx',
+            skillType: 'ACT', skillText: '[ACT](VC) Hyper DODS Rifle: [Counter Blast 1] Soul Charge 2, Draw 1, & get +4000 Power!' },
+          { code: 'AG-15', name: 'AGE-1G Gundam AGE-1 Glansa', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'age1',
+            skillType: 'ACT', skillText: '[ACT](VC) Glastron Launcher: [Counter Blast 2] Retire 1 enemy RC & give your front row +4000 Power!' },
+          { code: 'AG-08', name: 'AGE-FX Gundam AGE-FX', grade: 3, power: 11000, shield: 0, crit: 1, count: 2, art: 'agefx',
+            skillType: 'AUTO', skillText: '[AUTO](VC) FX Burst Mode: When this unit attacks, [Counter Blast 2] to re-stand up to 2 Rear-guards and Draw 1!' },
+          { code: 'AG-09', name: 'AGE-3O Gundam AGE-3 Orbital', grade: 3, power: 11000, shield: 0, crit: 1, count: 2, art: 'agefx',
+            skillType: 'ACT', skillText: '[ACT](VC) Blustia Cannon: [Counter Blast 2] Retire 1 enemy RC, Draw 1, and get +5000 Power!' },
+          { code: 'AG-10', name: 'AGE-2DH Gundam AGE-2 Dark Hound', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'agefx',
+            skillType: 'ACT', skillText: '[ACT](VC) Captain Ash Ambush: [Counter Blast 1] +5000 Power, +1 Critical, & seals enemy Intercepts!' },
+          { code: 'AG-11', name: 'AGE-1 Gundam AGE-1 Normal', grade: 3, power: 10000, shield: 0, crit: 1, count: 1, art: 'age1',
+            skillType: 'ACT', skillText: '[ACT](VC) DODS Rifle Evolution: [Soul Blast 1] Draw 1 card and give your front row +3000 Power!' },
+          { code: 'AG-T1', name: 'Kio Asuno (X-Rounder Heart)', grade: 0, power: 5000, shield: 10000, crit: 1, count: 4, trigger: 'CRITICAL', art: 'agefx',
+            skillType: 'TRIGGER', skillText: '[CRITICAL TRIGGER] Assign +5000 Power to 1 unit and +1 Critical to 1 unit!' },
+          { code: 'AG-T2', name: 'Flit Asuno (AGE System Data)', grade: 0, power: 5000, shield: 5000, crit: 1, count: 3, trigger: 'DRAW', art: 'age1',
+            skillType: 'TRIGGER', skillText: '[DRAW TRIGGER] Draw 1 card, and give 1 unit +5000 Power.' },
+          { code: 'AG-T3', name: 'Asemu Asuno (Super Pilot)', grade: 0, power: 5000, shield: 10000, crit: 1, count: 2, trigger: 'STAND', art: 'agefx',
+            skillType: 'TRIGGER', skillText: '[STAND TRIGGER] Re-stand 1 rested Rear-guard and give 1 unit +5000 Power.' },
+          { code: 'AG-T4', name: 'Emily Amond (Diva Medical)', grade: 0, power: 5000, shield: 10000, crit: 1, count: 2, trigger: 'HEAL', art: 'generic',
+            skillType: 'TRIGGER', skillText: '[HEAL TRIGGER] Recover 1 Damage (if Damage >= Enemy) and give 1 unit +5000 Power.' }
+        ]
+      },
+
+      STARGAZER: {
+        id: 'STARGAZER',
+        name: 'SEED Stargazer (DSSD)',
+        shortName: 'STARGAZER',
+        themeColor: '#fde047',
+        accentColor: '#38bdf8',
+        badgeBg: 'bg-yellow-500/20 border-sky-400/50 text-yellow-200',
+        desc: 'Voiture Lumiere solar-sail explorers & Phantom Pain black-ops units with rapid re-stands, Counter-Charges, and precision snipes.',
+        cards: [
+          { code: 'SG-00', name: 'Selene McGriff & DSSD AI', grade: 0, power: 5000, shield: 10000, crit: 1, count: 1, isStarter: true, art: 'stargazer',
+            skillType: 'AUTO', skillText: '[AUTO] Forerunner & Deep Space Telemetry: When rode upon, move to RC, Counter Charge 1, and Draw 1!' },
+          { code: 'SG-01', name: 'UT-1D Civilian Astray DSSD', grade: 1, power: 7000, shield: 5000, crit: 1, count: 3, art: 'stargazer',
+            skillType: 'AUTO', skillText: '[AUTO](RC): Laser Torch Boost — when boosting your Vanguard, Counter Charge 1 if all Damage is face-down!' },
+          { code: 'SG-02', name: 'GAT-04+AQM/E-A4E1 Jet Windam', grade: 1, power: 7000, shield: 5000, crit: 1, count: 2, art: 'strikecoir',
+            skillType: 'AUTO', skillText: '[AUTO](RC): Phantom Pain Raid — when placed on RC, give 1 enemy front-row unit -2000 Power.' },
+          { code: 'SG-03', name: 'ZGMF-1017Q GINN Insurgent', grade: 1, power: 6000, shield: 5000, crit: 1, count: 2, art: 'zaku',
+            skillType: 'ACT', skillText: '[ACT](RC): [Retire this unit] Draw 1 card and give your Vanguard +2000 Power.' },
+          { code: 'SG-04', name: 'Voiture Lumiere Light Ring', grade: 1, power: 6000, shield: 0, crit: 1, count: 3, isSentinel: true, art: 'stargazer',
+            skillType: 'SENTINEL', skillText: '[SENTINEL] Perfect Guard: Discard 1 card to nullify attack, and Counter Charge 1!' },
+          { code: 'SG-12', name: 'GAT-02L2 Slaughter Dagger', grade: 1, power: 7000, shield: 5000, crit: 1, count: 1, art: 'strikecoir',
+            skillType: 'AUTO', skillText: '[AUTO](RC): Phantom Pain Suppression — when boosting, give enemy VC -2000 Power this turn!' },
+          { code: 'SG-05', name: 'GAT-X1022 Blu Duel', grade: 2, power: 9000, shield: 5000, crit: 1, count: 3, art: 'strikecoir',
+            skillType: 'INTERCEPT', skillText: '[INTERCEPT] Fortestra Armor: Intercepts with +2000 Shield (7000 total).' },
+          { code: 'SG-06', name: 'GAT-X103AP Verde Buster', grade: 2, power: 9000, shield: 5000, crit: 1, count: 3, art: 'strikecoir',
+            skillType: 'AUTO', skillText: '[AUTO](VC/RC): Twin Beam Cannon — gains +3000 Power when attacking if you have 2+ face-up Damage!' },
+          { code: 'SG-07', name: 'TMF/A-802W2 Kerberos BuCUE Hound', grade: 2, power: 8000, shield: 5000, crit: 1, count: 2, art: 'zaku',
+            skillType: 'ACT', skillText: '[ACT](RC): [Counter Blast 1] Three-Headed Fang — retire 1 enemy back-row Rear-guard!' },
+          { code: 'SG-13', name: 'MBF-P01-Re2AMATU Gundam Astray Gold Frame Amatsu', grade: 2, power: 9000, shield: 5000, crit: 1, count: 1, art: 'astrayred',
+            skillType: 'AUTO', skillText: '[AUTO](VC/RC): Maga no Ikutachi — gains +4000 Power when attacking if opponent has 2 or fewer Rear-guards!' },
+          { code: 'SG-14', name: 'ZGMF-X11A Regenerate Gundam', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'strikecoir',
+            skillType: 'ACT', skillText: '[ACT](VC) Core Unit Recombination: [Counter Blast 1] Counter Charge 1, Draw 1, & get +5000 Power!' },
+          { code: 'SG-15', name: 'CAT1-X1/3 Hyperion Gundam Unit 1', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'stargazer',
+            skillType: 'ACT', skillText: '[ACT](VC) Armure Lumiere: [Counter Blast 2] +6000 Power, +1 Critical, & seals enemy Sentinels!' },
+          { code: 'SG-08', name: 'GSX-401FW Stargazer Gundam', grade: 3, power: 11000, shield: 0, crit: 1, count: 2, art: 'stargazer',
+            skillType: 'AUTO', skillText: '[AUTO](VC) Voiture Lumiere Acceleration: When this unit attacks, [Counter Blast 2] to re-stand ALL Rear-guards & Draw 1!' },
+          { code: 'SG-09', name: 'GAT-X105E+AQM/E-X09S Strike Noir', grade: 3, power: 11000, shield: 0, crit: 1, count: 2, art: 'strikecoir',
+            skillType: 'ACT', skillText: '[ACT](VC) Fragarach Beam Blades: [Counter Blast 2] Retire 1 enemy Rear-guard, +6000 Power & +1 Critical!' },
+          { code: 'SG-10', name: 'NMS-X07PO Gel Fineto', grade: 3, power: 11000, shield: 0, crit: 1, count: 1, art: 'stargazer',
+            skillType: 'ACT', skillText: '[ACT](VC) Wired Pod Jamming: [Counter Blast 1] Give enemy VC -4000 Power and seals enemy Sentinels!' },
+          { code: 'SG-11', name: 'ZGMF-X12A Testament Gundam', grade: 3, power: 10000, shield: 0, crit: 1, count: 1, art: 'strikecoir',
+            skillType: 'ACT', skillText: '[ACT](VC) Divine Striker: [Soul Blast 1] +5000 Power & opponent cannot Intercept this turn.' },
+          { code: 'SG-T1', name: 'Sven Cal Bayang (Black Ops)', grade: 0, power: 5000, shield: 10000, crit: 1, count: 4, trigger: 'CRITICAL', art: 'strikecoir',
+            skillType: 'TRIGGER', skillText: '[CRITICAL TRIGGER] Assign +5000 Power to 1 unit and +1 Critical to 1 unit!' },
+          { code: 'SG-T2', name: 'Selene McGriff (Starlight Chart)', grade: 0, power: 5000, shield: 5000, crit: 1, count: 3, trigger: 'DRAW', art: 'stargazer',
+            skillType: 'TRIGGER', skillText: '[DRAW TRIGGER] Draw 1 card, and give 1 unit +5000 Power.' },
+          { code: 'SG-T3', name: 'Mudie Holcroft (Assault Rush)', grade: 0, power: 5000, shield: 10000, crit: 1, count: 2, trigger: 'STAND', art: 'strikecoir',
+            skillType: 'TRIGGER', skillText: '[STAND TRIGGER] Re-stand 1 rested Rear-guard and give 1 unit +5000 Power.' },
+          { code: 'SG-T4', name: 'Sol Ryuune L\'ange (Orbital Rescue)', grade: 0, power: 5000, shield: 10000, crit: 1, count: 2, trigger: 'HEAL', art: 'stargazer',
             skillType: 'TRIGGER', skillText: '[HEAL TRIGGER] Recover 1 Damage (if Damage >= Enemy) and give 1 unit +5000 Power.' }
         ]
       }
@@ -1368,6 +1654,30 @@
           addLog(`🔥 ${who === 'player' ? 'You' : 'Rival'} triggered [AUTO] NT-D DESTROY MODE: Re-stood 1 Rear-guard with +5000 Power!`, who === 'player' ? 'player' : 'ai');
         }
       },
+      'EF-14': {
+        name: 'Hyper Mega Bazooka',
+        costDesc: 'Pay Counter Blast 2 to re-stand 1 Rear-guard, Draw 1 card, and give Hi-Nu +4000 Power?',
+        canPay: (side) => getAvailableCB(side) >= 2 && ['fl', 'fr', 'bl', 'bc', 'br'].some((k) => side.circles[k] && side.circles[k].rested),
+        execute: (who, side, unit) => {
+          payCounterBlast(side, 2);
+          restandRearGuards(side, 1, 0);
+          drawCards(who, 1);
+          unit.tempPower += 4000;
+          addLog(`🔥 ${who === 'player' ? 'You' : 'Rival'} triggered [AUTO] HYPER MEGA BAZOOKA: Re-stood 1 RC, Drew 1, & +4000 Power!`, who === 'player' ? 'player' : 'ai');
+        }
+      },
+      'ZN-15': {
+        name: 'All-Range Psycommu',
+        costDesc: 'Pay Counter Blast 2 to re-stand 1 Rear-guard and give enemy VC -3000 Power?',
+        canPay: (side) => getAvailableCB(side) >= 2 && ['fl', 'fr', 'bl', 'bc', 'br'].some((k) => side.circles[k] && side.circles[k].rested),
+        execute: (who, side, unit) => {
+          const opp = GameState[who === 'player' ? 'ai' : 'player'];
+          payCounterBlast(side, 2);
+          restandRearGuards(side, 1, 0);
+          if (opp.circles.vc) opp.circles.vc.tempPower -= 3000;
+          addLog(`🔥 ${who === 'player' ? 'You' : 'Rival'} triggered [AUTO] ALL-RANGE PSYCOMMU: Re-stood 1 RC & Enemy VC -3000 Power!`, who === 'player' ? 'player' : 'ai');
+        }
+      },
       'CB-08': {
         name: 'Trans-Am Raiser',
         costDesc: 'Pay Counter Blast 2 to re-stand ALL Rear-guards and give 00 Raiser +3000 Power?',
@@ -1379,6 +1689,17 @@
           addLog(`🔥 ${who === 'player' ? 'You' : 'Rival'} triggered [AUTO] TRANS-AM RAISER: Re-stood ALL Rear-guards & +3000 Power!`, who === 'player' ? 'player' : 'ai');
         }
       },
+      'CB-14': {
+        name: 'Marute Mode',
+        costDesc: 'Pay Counter Blast 2 to re-stand up to 2 Rear-guards and Soul Charge 1?',
+        canPay: (side) => getAvailableCB(side) >= 2 && ['fl', 'fr', 'bl', 'bc', 'br'].some((k) => side.circles[k] && side.circles[k].rested),
+        execute: (who, side, unit) => {
+          payCounterBlast(side, 2);
+          restandRearGuards(side, 2, 0);
+          soulCharge(who, 1);
+          addLog(`🔥 ${who === 'player' ? 'You' : 'Rival'} triggered [AUTO] MARUTE MODE: Re-stood up to 2 RCs & Soul Charged 1!`, who === 'player' ? 'player' : 'ai');
+        }
+      },
       'CB-11': {
         name: 'Seravee II Separation',
         costDesc: 'Pay Soul Blast 2 to re-stand 1 Rear-guard with +4000 Power?',
@@ -1387,6 +1708,23 @@
           paySoulBlast(side, 2);
           restandRearGuards(side, 1, 4000);
           addLog(`⚡ ${who === 'player' ? 'You' : 'Rival'} triggered [AUTO] SERAVEE II SEPARATION: Re-stood 1 Rear-guard with +4000 Power!`, who === 'player' ? 'player' : 'ai');
+        }
+      },
+      'WG-14': {
+        name: 'Rolling Buster Rifle',
+        costDesc: 'Pay Counter Blast 2 to retire all enemy front-row Rear-guards and re-stand 1 ally Rear-guard?',
+        canPay: (side) => getAvailableCB(side) >= 2,
+        execute: (who, side, unit) => {
+          const opp = GameState[who === 'player' ? 'ai' : 'player'];
+          payCounterBlast(side, 2);
+          ['fl', 'fr'].forEach((k) => {
+            if (opp.circles[k]) {
+              opp.drop.push(opp.circles[k]);
+              opp.circles[k] = null;
+            }
+          });
+          restandRearGuards(side, 1, 3000);
+          addLog(`🔥 ${who === 'player' ? 'You' : 'Rival'} unleashed [AUTO] ROLLING BUSTER RIFLE: Wiped enemy front RCs & re-stood 1 ally RC!`, who === 'player' ? 'player' : 'ai');
         }
       },
       'SA-09': {
@@ -1400,6 +1738,24 @@
           addLog(`🔥 ${who === 'player' ? 'You' : 'Rival'} triggered [AUTO] FATUM-00 ASSAULT: Re-stood 2 Rear-guards & Front Row +3000 Power!`, who === 'player' ? 'player' : 'ai');
         }
       },
+      'SA-14': {
+        name: 'Multi-Lock Meteor',
+        costDesc: 'Pay Counter Blast 2 to retire 1 enemy Rear-guard and re-stand 1 ally Rear-guard?',
+        canPay: (side) => getAvailableCB(side) >= 2,
+        execute: (who, side, unit) => {
+          const opp = GameState[who === 'player' ? 'ai' : 'player'];
+          payCounterBlast(side, 2);
+          for (const k of ['fl', 'fr', 'bl', 'bc', 'br']) {
+            if (opp.circles[k]) {
+              opp.drop.push(opp.circles[k]);
+              opp.circles[k] = null;
+              break;
+            }
+          }
+          restandRearGuards(side, 1, 3000);
+          addLog(`🔥 ${who === 'player' ? 'You' : 'Rival'} triggered [AUTO] MULTI-LOCK METEOR: Retired 1 RC & re-stood 1 ally RC!`, who === 'player' ? 'player' : 'ai');
+        }
+      },
       'SA-11': {
         name: 'Griffon Beam Blade',
         costDesc: 'Pay Soul Blast 1 to re-stand 1 Rear-guard with +4000 Power?',
@@ -1408,6 +1764,49 @@
           paySoulBlast(side, 1);
           restandRearGuards(side, 1, 4000);
           addLog(`⚡ ${who === 'player' ? 'You' : 'Rival'} triggered [AUTO] GRIFFON BEAM BLADE: Re-stood 1 Rear-guard with +4000 Power!`, who === 'player' ? 'player' : 'ai');
+        }
+      },
+      'ZF-15': {
+        name: 'Callidus Assault',
+        costDesc: 'Pay Soul Blast 2 to re-stand 1 Rear-guard and give your front row +3000 Power?',
+        canPay: (side) => side.soul.length >= 2 && ['fl', 'fr', 'bl', 'bc', 'br'].some((k) => side.circles[k] && side.circles[k].rested),
+        execute: (who, side, unit) => {
+          paySoulBlast(side, 2);
+          restandRearGuards(side, 1, 0);
+          ['fl', 'vc', 'fr'].forEach((k) => { if (side.circles[k]) side.circles[k].tempPower += 3000; });
+          addLog(`🔥 ${who === 'player' ? 'You' : 'Rival'} triggered [AUTO] CALLIDUS ASSAULT: Re-stood 1 RC & Front Row +3000 Power!`, who === 'player' ? 'player' : 'ai');
+        }
+      },
+      'GG-10': {
+        name: 'Super Mode Rush',
+        costDesc: 'Pay Counter Blast 2 to re-stand 1 Rear-guard with +5000 Power?',
+        canPay: (side) => getAvailableCB(side) >= 2 && ['fl', 'fr', 'bl', 'bc', 'br'].some((k) => side.circles[k] && side.circles[k].rested),
+        execute: (who, side, unit) => {
+          payCounterBlast(side, 2);
+          restandRearGuards(side, 1, 5000);
+          addLog(`🔥 ${who === 'player' ? 'You' : 'Rival'} triggered [AUTO] SUPER MODE RUSH: Re-stood 1 Rear-guard with +5000 Power!`, who === 'player' ? 'player' : 'ai');
+        }
+      },
+      'AG-08': {
+        name: 'FX Burst Mode',
+        costDesc: 'Pay Counter Blast 2 to re-stand up to 2 Rear-guards and Draw 1 card?',
+        canPay: (side) => getAvailableCB(side) >= 2 && ['fl', 'fr', 'bl', 'bc', 'br'].some((k) => side.circles[k] && side.circles[k].rested),
+        execute: (who, side, unit) => {
+          payCounterBlast(side, 2);
+          restandRearGuards(side, 2, 0);
+          drawCards(who, 1);
+          addLog(`🔥 ${who === 'player' ? 'You' : 'Rival'} triggered [AUTO] FX BURST MODE: Re-stood up to 2 Rear-guards & Drew 1!`, who === 'player' ? 'player' : 'ai');
+        }
+      },
+      'SG-08': {
+        name: 'Voiture Lumiere Acceleration',
+        costDesc: 'Pay Counter Blast 2 to re-stand ALL Rear-guards and Draw 1 card?',
+        canPay: (side) => getAvailableCB(side) >= 2 && ['fl', 'fr', 'bl', 'bc', 'br'].some((k) => side.circles[k] && side.circles[k].rested),
+        execute: (who, side, unit) => {
+          payCounterBlast(side, 2);
+          restandRearGuards(side, 5, 0);
+          drawCards(who, 1);
+          addLog(`🌟 ${who === 'player' ? 'You' : 'Rival'} triggered [AUTO] VOITURE LUMIERE: Re-stood ALL Rear-guards & Drew 1!`, who === 'player' ? 'player' : 'ai');
         }
       }
     };
@@ -1444,33 +1843,105 @@
     }
 
     function canActivateUnitSkill(who, circleKey, unit) {
-      if (!unit || unit.skillType !== 'ACT') return false;
+      if (!unit || unit.usedActThisTurn) return false;
       const side = GameState[who];
-      const code = unit.code;
-      const vcCodes = ['EF-08', 'EF-09', 'EF-11', 'ZN-08', 'ZN-09', 'ZN-10', 'ZN-11', 'CB-09', 'CB-10', 'WG-08', 'WG-09', 'WG-10', 'WG-11', 'SA-08', 'SA-10', 'ZF-08', 'ZF-09', 'ZF-10', 'ZF-11'];
-      if (vcCodes.includes(code)) {
-        if (circleKey !== 'vc') return false;
-      } else {
-        if (circleKey === 'vc') return false;
-      }
+      const opp = GameState[who === 'player' ? 'ai' : 'player'];
+      const cb = getAvailableCB(side);
+      const soul = side.soul.length;
+      const hasEnemyRC = ['fl', 'fr', 'bl', 'bc', 'br'].some((k) => opp.circles[k]);
+      const hasEnemyFrontRC = ['fl', 'fr'].some((k) => opp.circles[k]);
+      const hasEnemyBackRC = ['bl', 'bc', 'br'].some((k) => opp.circles[k]);
 
-      if (unit.usedActThisTurn) return false;
-
-      if (['EF-08', 'EF-09', 'ZN-08', 'ZN-09', 'CB-10', 'WG-08', 'WG-09', 'WG-10', 'SA-08', 'ZF-08', 'ZF-09', 'ZF-10'].includes(code)) {
-        return getAvailableCB(side) >= 2;
+      switch (unit.code) {
+        case 'EF-02':
+        case 'AG-03':
+          return circleKey !== 'vc' && !unit.rested && cb >= 1 && side.deck.length > 0;
+        case 'EF-12':
+        case 'CB-12':
+        case 'SA-12':
+        case 'ZF-03':
+        case 'GG-03':
+          return circleKey !== 'vc';
+        case 'EF-07':
+        case 'SG-07':
+          return circleKey !== 'vc' && cb >= 1 && hasEnemyBackRC;
+        case 'ZN-12':
+        case 'SG-03':
+          return circleKey !== 'vc';
+        case 'ZN-13':
+        case 'WG-07':
+        case 'AG-07':
+          return circleKey !== 'vc' && cb >= 1 && hasEnemyFrontRC;
+        case 'ZN-03':
+          return circleKey !== 'vc' && cb >= 1 && hasEnemyBackRC;
+        case 'CB-03':
+          return circleKey !== 'vc' && soul >= 2;
+        case 'CB-07':
+          return circleKey !== 'vc' && cb >= 1 && soul >= 1 && hasEnemyRC;
+        case 'WG-12':
+        case 'SA-03':
+          return circleKey !== 'vc' && !unit.rested;
+        case 'WG-02':
+          return circleKey !== 'vc' && hasEnemyFrontRC;
+        case 'SA-07':
+          return circleKey !== 'vc' && cb >= 1;
+        case 'ZF-07':
+          return circleKey !== 'vc' && cb >= 1;
+        case 'GG-07':
+          return circleKey !== 'vc' && cb >= 1;
+        case 'EF-08':
+        case 'EF-09':
+        case 'ZN-09':
+        case 'WG-09':
+        case 'SA-15':
+        case 'SA-08':
+        case 'ZF-08':
+        case 'GG-15':
+        case 'GG-08':
+        case 'SG-15':
+          return circleKey === 'vc' && cb >= 2;
+        case 'EF-15':
+        case 'ZN-14':
+        case 'ZN-08':
+        case 'CB-10':
+        case 'WG-10':
+        case 'SA-09':
+        case 'ZF-14':
+        case 'ZF-09':
+        case 'ZF-10':
+        case 'GG-09':
+        case 'AG-15':
+        case 'AG-09':
+        case 'SG-09':
+          return circleKey === 'vc' && cb >= 2 && hasEnemyRC;
+        case 'WG-08':
+          return circleKey === 'vc' && cb >= 2 && hasEnemyFrontRC;
+        case 'CB-09':
+        case 'WG-15':
+        case 'SA-10':
+        case 'AG-14':
+        case 'AG-10':
+        case 'SG-14':
+        case 'SG-10':
+          return circleKey === 'vc' && cb >= 1;
+        case 'ZN-10':
+          return circleKey === 'vc' && cb >= 1 && hasEnemyRC;
+        case 'GG-14':
+          return circleKey === 'vc' && cb >= 1 && hasEnemyBackRC;
+        case 'EF-11':
+        case 'ZN-11':
+        case 'WG-11':
+        case 'AG-11':
+        case 'SG-11':
+          return circleKey === 'vc' && soul >= 1;
+        case 'CB-15':
+          return circleKey === 'vc' && soul >= 2;
+        case 'ZF-11':
+        case 'GG-11':
+          return circleKey === 'vc' && soul >= 1 && hasEnemyFrontRC;
+        default:
+          return false;
       }
-      if (['EF-07', 'ZN-10', 'CB-09', 'WG-07', 'SA-07', 'SA-10'].includes(code)) {
-        return getAvailableCB(side) >= 1;
-      }
-      if (code === 'EF-02') return getAvailableCB(side) >= 1 && !unit.rested;
-      if (code === 'ZN-03') return getAvailableCB(side) >= 1;
-      if (code === 'CB-07') return getAvailableCB(side) >= 1 && side.soul.length >= 1;
-      if (code === 'CB-03') return side.soul.length >= 2;
-      if (['EF-11', 'ZN-11', 'WG-11', 'ZF-11'].includes(code)) return side.soul.length >= 1;
-      if (code === 'ZF-07') return getAvailableCB(side) >= 1;
-      if (['WG-02', 'ZF-03'].includes(code)) return true;
-      if (code === 'SA-03') return !unit.rested;
-      return false;
     }
 
     function executeUnitActSkill(who, circleKey) {
@@ -1479,33 +1950,43 @@
       const unit = side.circles[circleKey];
       if (!unit || !canActivateUnitSkill(who, circleKey, unit)) return;
 
-      const label = who === 'player' ? 'You' : 'Rival';
-      const logType = who === 'player' ? 'player' : 'ai';
       unit.usedActThisTurn = true;
       SoundFX.rideUnit();
+      const label = who === 'player' ? 'You' : 'Rival';
+      const logType = who === 'player' ? 'player' : 'ai';
 
-      const retireEnemyRC = (preferFront = null, maxCount = 1) => {
-        let retired = 0;
-        const order = preferFront === true
-          ? ['fl', 'fr', 'bl', 'bc', 'br']
-          : preferFront === false
-          ? ['bl', 'bc', 'br', 'fl', 'fr']
-          : ['fl', 'fr', 'bl', 'bc', 'br'];
-        for (const k of order) {
-          if (retired >= maxCount) break;
+      const retireEnemyRC = (frontOnly = null, maxCount = 1) => {
+        let count = 0;
+        const keys = frontOnly === true ? ['fl', 'fr'] : frontOnly === false ? ['bl', 'bc', 'br'] : ['fl', 'fr', 'bl', 'bc', 'br'];
+        for (const k of keys) {
+          if (count >= maxCount) break;
           if (opp.circles[k]) {
             const victim = opp.circles[k];
             opp.drop.push(victim);
             opp.circles[k] = null;
             opp.retiredThisTurn = true;
-            retired++;
+            count++;
             addLog(`💥 ${label} retired enemy ${k.toUpperCase()} [ ${victim.name} ]!`, logType);
           }
         }
-        return retired;
+        return count;
       };
 
       switch (unit.code) {
+        case 'EF-12':
+          side.soul.push(unit);
+          side.circles[circleKey] = null;
+          counterCharge(side, 1);
+          if (side.circles.vc) side.circles.vc.tempPower += 3000;
+          addLog(`⚡ ${label} deployed JESTA CANNON: CC1 & VC +3000 Power!`, logType);
+          break;
+        case 'EF-15':
+          payCounterBlast(side, 2);
+          retireEnemyRC(null, 1);
+          unit.tempPower += 6000;
+          unit.tempCrit += 1;
+          addLog(`🔥 ${label} activated FUNNEL MISSILE VOLLEY: Retired 1 RC, +6000 Power, & +1 Crit!`, logType);
+          break;
         case 'EF-02':
           payCounterBlast(side, 1);
           unit.rested = true;
@@ -1523,21 +2004,36 @@
           unit.tempPower += 5000;
           unit.tempCrit += 1;
           if (opp.circles.vc) opp.circles.vc.cannotIntercept = true;
-          addLog(`🔥 ${label} activated LAST SHOOTING: +5000 Power, +1 Crit, enemy Intercept sealed!`, logType);
+          addLog(`🔥 ${label} activated LAST SHOOTING: +5000 Power, +1 Crit, & Intercept sealed!`, logType);
           break;
         case 'EF-09':
           payCounterBlast(side, 2);
           drawCards(who, 2);
           ['fl', 'vc', 'fr'].forEach((k) => { if (side.circles[k]) side.circles[k].tempPower += 3000; });
-          addLog(`🔥 ${label} activated FIN FUNNEL BARRIER: Drew 2 cards & Front Row +3000 Power!`, logType);
+          addLog(`🔥 ${label} activated FIN FUNNEL BARRIER: Drew 2 & Front Row +3000 Power!`, logType);
           break;
         case 'EF-11':
           paySoulBlast(side, 1);
           drawCards(who, 1);
           unit.tempPower += 4000;
-          addLog(`⚡ ${label} activated MEPE AFTERIMAGE: Drew 1 card & +4000 Power!`, logType);
+          addLog(`⚡ ${label} activated MEPE AFTERIMAGE: Drew 1 & +4000 Power!`, logType);
           break;
-
+        case 'ZN-12':
+          side.drop.push(unit);
+          side.circles[circleKey] = null;
+          if (opp.circles.vc) opp.circles.vc.tempPower -= 4000;
+          addLog(`💥 ${label} detonated KAMPFER CHAIN MINE: Enemy VC -4000 Power!`, logType);
+          break;
+        case 'ZN-13':
+          payCounterBlast(side, 1);
+          retireEnemyRC(true, 1);
+          break;
+        case 'ZN-14':
+          payCounterBlast(side, 2);
+          retireEnemyRC(null, 2);
+          if (opp.circles.vc) opp.circles.vc.tempPower -= 3000;
+          addLog(`🔥 ${label} activated FOUR-WING BINDER BARRAGE: Retired 2 RCs & Enemy VC -3000 Power!`, logType);
+          break;
         case 'ZN-03':
           payCounterBlast(side, 1);
           side.drop.push(unit);
@@ -1560,15 +2056,28 @@
           payCounterBlast(side, 1);
           retireEnemyRC(null, 1);
           if (opp.circles.vc) opp.circles.vc.tempPower -= 3000;
-          addLog(`⚡ ${label} activated HAMAN'S FUNNEL STORM: Enemy VC -3000 Power!`, logType);
+          addLog(`⚡ ${label} activated HAMAN'S FUNNEL STORM: Retired 1 RC & Enemy VC -3000 Power!`, logType);
           break;
         case 'ZN-11':
           paySoulBlast(side, 1);
           unit.tempPower += 6000;
           unit.tempCrit += 1;
-          addLog(`🔥 ${label} activated MEGA BEAM TOMAHAWK: +6000 Power & +1 Critical!`, logType);
+          addLog(`🔥 ${label} activated MEGA BEAM TOMAHAWK: +6000 Power & +1 Crit!`, logType);
           break;
-
+        case 'CB-12':
+          side.soul.push(unit);
+          side.circles[circleKey] = null;
+          soulCharge(who, 2);
+          if (side.circles.vc) side.circles.vc.tempPower += 3000;
+          addLog(`⚡ ${label} activated TRIAL SYSTEM: Soul Charged 2 & VC +3000 Power!`, logType);
+          break;
+        case 'CB-15':
+          paySoulBlast(side, 2);
+          unit.tempPower += 7000;
+          unit.tempCrit += 1;
+          if (opp.circles.vc) opp.circles.vc.cannotIntercept = true;
+          addLog(`🔥 ${label} activated GN SWORD KAI: +7000 Power, +1 Crit, & Intercept sealed!`, logType);
+          break;
         case 'CB-03':
           paySoulBlast(side, 2);
           drawCards(who, 1);
@@ -1591,9 +2100,19 @@
           payCounterBlast(side, 2);
           retireEnemyRC(null, 1);
           ['fl', 'vc', 'fr'].forEach((k) => { if (side.circles[k]) side.circles[k].tempPower += 3000; });
-          addLog(`🔥 ${label} activated INDISCRIMINATE FIRING: Front Row +3000 Power!`, logType);
+          addLog(`🔥 ${label} activated INDISCRIMINATE FIRING: Retired 1 RC & Front Row +3000 Power!`, logType);
           break;
-
+        case 'WG-12':
+          unit.rested = true;
+          if (side.circles.vc) side.circles.vc.tempPower += 4000;
+          addLog(`⚡ ${label} fired VAYEATE BEAM CANNON: VC +4000 Power!`, logType);
+          break;
+        case 'WG-15':
+          payCounterBlast(side, 1);
+          drawCards(who, 1);
+          ['fl', 'vc', 'fr'].forEach((k) => { if (side.circles[k]) side.circles[k].tempPower += 4000; });
+          addLog(`🔥 ${label} activated MAGANAC COMMAND: Drew 1 & Front Row +4000 Power!`, logType);
+          break;
         case 'WG-02':
           side.drop.push(unit);
           side.circles[circleKey] = null;
@@ -1628,7 +2147,7 @@
           retireEnemyRC(null, 1);
           unit.tempPower += 5000;
           unit.tempCrit += 1;
-          addLog(`🔥 ${label} fired MEGA CANNON OVERDRIVE: +5000 Power & +1 Critical!`, logType);
+          addLog(`🔥 ${label} activated MEGA CANNON OVERDRIVE: Retired 1 RC, +5000 Power, & +1 Crit!`, logType);
           break;
         case 'WG-11':
           paySoulBlast(side, 1);
@@ -1636,7 +2155,20 @@
           if (opp.circles.vc) opp.circles.vc.cannotIntercept = true;
           addLog(`⚡ ${label} activated ACTIVE CLOAK AMBUSH: +5000 Power & Intercept sealed!`, logType);
           break;
-
+        case 'SA-12':
+          side.soul.push(unit);
+          side.circles[circleKey] = null;
+          counterCharge(side, 1);
+          if (side.circles.vc) side.circles.vc.tempPower += 3000;
+          addLog(`⚡ ${label} deployed SKYGRASPER PACK: CC1 & VC +3000 Power!`, logType);
+          break;
+        case 'SA-15':
+          payCounterBlast(side, 2);
+          unit.tempPower += 6000;
+          unit.tempCrit += 1;
+          drawCards(who, 1);
+          addLog(`🔥 ${label} activated MULTIPLE ASSAULT STRIKER: +6000 Power, +1 Crit, & Drew 1!`, logType);
+          break;
         case 'SA-03':
           unit.rested = true;
           if (side.circles.vc) side.circles.vc.tempPower += 3000;
@@ -1667,7 +2199,12 @@
           unit.tempPower += 4000;
           addLog(`⚡ ${label} activated YATA-NO-KAGAMI MIRROR: CC1, Drew 1, & +4000 Power!`, logType);
           break;
-
+        case 'ZF-14':
+          payCounterBlast(side, 2);
+          retireEnemyRC(null, 2);
+          unit.tempPower += 5000;
+          addLog(`🔥 ${label} fired KERBEROS CANNON VOLLEY: Retired 2 RCs & +5000 Power!`, logType);
+          break;
         case 'ZF-03':
           side.soul.push(unit);
           side.circles[circleKey] = null;
@@ -1706,6 +2243,140 @@
           retireEnemyRC(true, 1);
           unit.tempPower += 3000;
           addLog(`⚡ ${label} activated MOBILE POD ASSAULT: Retired front RC & +3000 Power!`, logType);
+          break;
+        case 'GG-14':
+          payCounterBlast(side, 1);
+          retireEnemyRC(false, 1);
+          unit.tempPower += 5000;
+          addLog(`🔥 ${label} fired JOHN BULL SNIPER RIFLE: Retired back RC & +5000 Power!`, logType);
+          break;
+        case 'GG-15':
+          payCounterBlast(side, 2);
+          unit.tempPower += 7000;
+          unit.tempCrit += 1;
+          if (opp.circles.vc) opp.circles.vc.cannotSentinel = true;
+          addLog(`🔥 ${label} unleashed FOUR HEAVENLY KINGS: +7000 Power, +1 Crit, & Sentinels sealed!`, logType);
+          break;
+        case 'GG-03':
+          side.soul.push(unit);
+          side.circles[circleKey] = null;
+          if (side.circles.vc) side.circles.vc.tempPower += 4000;
+          addLog(`⚡ ${label} tucked [ ${unit.name} ] into Soul: VC +4000 Power!`, logType);
+          break;
+        case 'GG-07':
+          payCounterBlast(side, 1);
+          unit.tempPower += 5000;
+          addLog(`🔥 ${label} activated BERSERKER MODE: +5000 Power!`, logType);
+          break;
+        case 'GG-08':
+          payCounterBlast(side, 2);
+          unit.tempPower += 8000;
+          unit.tempCrit += 1;
+          if (opp.circles.vc) opp.circles.vc.cannotIntercept = true;
+          addLog(`🔥 ${label} unleashed SEKIHA TENKYOKEN: +8000 Power, +1 Crit, & Intercept sealed!`, logType);
+          break;
+        case 'GG-09':
+          payCounterBlast(side, 2);
+          retireEnemyRC(null, 1);
+          unit.tempPower += 6000;
+          unit.tempCrit += 1;
+          addLog(`🔥 ${label} unleashed DARKNESS FINGER: Retired 1 RC, +6000 Power, & +1 Crit!`, logType);
+          break;
+        case 'GG-11':
+          paySoulBlast(side, 1);
+          retireEnemyRC(true, 1);
+          unit.tempPower += 5000;
+          addLog(`⚡ ${label} activated DG CELL REGENERATION: Retired front RC & +5000 Power!`, logType);
+          break;
+        case 'AG-14':
+          payCounterBlast(side, 1);
+          soulCharge(who, 2);
+          drawCards(who, 1);
+          unit.tempPower += 4000;
+          addLog(`🔥 ${label} fired HYPER DODS RIFLE: Soul Charged 2, Drew 1, & +4000 Power!`, logType);
+          break;
+        case 'AG-15':
+          payCounterBlast(side, 2);
+          retireEnemyRC(null, 1);
+          ['fl', 'vc', 'fr'].forEach((k) => { if (side.circles[k]) side.circles[k].tempPower += 4000; });
+          addLog(`🔥 ${label} fired GLASTRON LAUNCHER: Retired 1 RC & Front Row +4000 Power!`, logType);
+          break;
+        case 'AG-03':
+          payCounterBlast(side, 1);
+          unit.rested = true;
+          drawCards(who, 1);
+          if (side.soul.length >= 3) counterCharge(side, 1);
+          addLog(`⚡ ${label} activated [ ${unit.name} ]: Drew 1 card!`, logType);
+          break;
+        case 'AG-07':
+          payCounterBlast(side, 1);
+          retireEnemyRC(true, 1);
+          break;
+        case 'AG-09':
+          payCounterBlast(side, 2);
+          retireEnemyRC(null, 1);
+          drawCards(who, 1);
+          unit.tempPower += 5000;
+          addLog(`🔥 ${label} fired BLUSTIA CANNON: Retired 1 RC, Drew 1, & +5000 Power!`, logType);
+          break;
+        case 'AG-10':
+          payCounterBlast(side, 1);
+          unit.tempPower += 5000;
+          unit.tempCrit += 1;
+          if (opp.circles.vc) opp.circles.vc.cannotIntercept = true;
+          addLog(`🔥 ${label} activated CAPTAIN ASH AMBUSH: +5000 Power, +1 Crit, & Intercept sealed!`, logType);
+          break;
+        case 'AG-11':
+          paySoulBlast(side, 1);
+          drawCards(who, 1);
+          ['fl', 'vc', 'fr'].forEach((k) => { if (side.circles[k]) side.circles[k].tempPower += 3000; });
+          addLog(`⚡ ${label} activated DODS RIFLE EVOLUTION: Drew 1 & Front Row +3000 Power!`, logType);
+          break;
+        case 'SG-14':
+          payCounterBlast(side, 1);
+          counterCharge(side, 1);
+          drawCards(who, 1);
+          unit.tempPower += 5000;
+          addLog(`🔥 ${label} activated CORE UNIT RECOMBINATION: CC1, Drew 1, & +5000 Power!`, logType);
+          break;
+        case 'SG-15':
+          payCounterBlast(side, 2);
+          unit.tempPower += 6000;
+          unit.tempCrit += 1;
+          if (opp.circles.vc) opp.circles.vc.cannotSentinel = true;
+          addLog(`🔥 ${label} activated ARMURE LUMIERE: +6000 Power, +1 Crit, & Sentinels sealed!`, logType);
+          break;
+        case 'SG-03':
+          side.drop.push(unit);
+          side.circles[circleKey] = null;
+          drawCards(who, 1);
+          if (side.circles.vc) side.circles.vc.tempPower += 2000;
+          addLog(`⚡ ${label} sacrificed [ ${unit.name} ]: Drew 1 & VC +2000 Power!`, logType);
+          break;
+        case 'SG-07':
+          payCounterBlast(side, 1);
+          retireEnemyRC(false, 1);
+          break;
+        case 'SG-09':
+          payCounterBlast(side, 2);
+          retireEnemyRC(null, 1);
+          unit.tempPower += 6000;
+          unit.tempCrit += 1;
+          addLog(`🔥 ${label} activated FRAGARACH BEAM BLADES: Retired 1 RC, +6000 Power, & +1 Crit!`, logType);
+          break;
+        case 'SG-10':
+          payCounterBlast(side, 1);
+          if (opp.circles.vc) {
+            opp.circles.vc.tempPower -= 4000;
+            opp.circles.vc.cannotSentinel = true;
+          }
+          addLog(`⚡ ${label} activated WIRED POD JAMMING: Enemy VC -4000 Power & Sentinels sealed!`, logType);
+          break;
+        case 'SG-11':
+          paySoulBlast(side, 1);
+          unit.tempPower += 5000;
+          if (opp.circles.vc) opp.circles.vc.cannotIntercept = true;
+          addLog(`⚡ ${label} activated DIVINE STRIKER: +5000 Power & Intercept sealed!`, logType);
           break;
       }
 
@@ -1978,6 +2649,14 @@
         counterCharge(side, 1);
       } else if (starter.code === 'ZF-00' && side.circles.vc) {
         side.circles.vc.tempPower += 2000;
+      } else if (starter.code === 'GG-00' && side.circles.vc) {
+        side.circles.vc.tempPower += 3000;
+      } else if (starter.code === 'AG-00') {
+        soulCharge(who, 1);
+        drawCards(who, 1);
+      } else if (starter.code === 'SG-00') {
+        counterCharge(side, 1);
+        drawCards(who, 1);
       }
     }
 
@@ -2015,21 +2694,34 @@
         for (const k of ['fl', 'fr']) {
           if (opp.circles[k]) {
             payCounterBlast(side, 1);
-            opp.drop.push(opp.circles[k]);
+            const victim = opp.circles[k];
+            opp.drop.push(victim);
             opp.circles[k] = null;
             opp.retiredThisTurn = true;
-            addLog(`💥 [ ${unit.name} ] On-Call sniped enemy ${k.toUpperCase()}!`, who === 'player' ? 'player' : 'ai');
+            addLog(`💥 ${who === 'player' ? 'You' : 'Rival'} triggered [ ${unit.name} ] On-Call: Retired ${victim.name}!`, who === 'player' ? 'player' : 'ai');
             break;
           }
         }
-      } else if (unit.code === 'CB-02') {
+      } else if (unit.code === 'CB-02' || unit.code === 'AG-02') {
         soulCharge(who, 1);
         unit.tempPower += 2000;
+      } else if (unit.code === 'CB-13') {
+        soulCharge(who, 2);
+      } else if (unit.code === 'EF-13' && side.hand.length <= 3) {
+        drawCards(who, 1);
+        addLog(`📥 [ ${unit.name} ] On-Call drew 1 card!`, who === 'player' ? 'player' : 'ai');
+      } else if (unit.code === 'ZF-12') {
+        soulCharge(who, 1);
+        if (side.soul.length >= 3) drawCards(who, 1);
       } else if (unit.code === 'WG-03') {
         unit.tempPower += 3000;
       } else if (unit.code === 'ZF-02') {
         soulCharge(who, 1);
         unit.tempPower += 2000;
+      } else if (unit.code === 'GG-02' || unit.code === 'SG-02') {
+        for (const k of ['fl', 'vc', 'fr']) {
+          if (opp.circles[k]) { opp.circles[k].tempPower -= 2000; break; }
+        }
       }
 
       renderAll();
@@ -2092,9 +2784,19 @@
       if (attacker.code === 'EF-06' && attackerSide.hand.length >= 4) atkPower += 3000;
       if (attacker.code === 'ZN-06' && defenderSide.retiredThisTurn) atkPower += 3000;
       if (attacker.code === 'CB-06') atkPower += attackerSide.soul.length * 1000;
-      if (attacker.code === 'WG-06' && attackerSide.damage.length >= 3) atkPower += 4000;
+      if (['WG-06', 'WG-13', 'SA-13'].includes(attacker.code) && attackerSide.damage.length >= 3) atkPower += 4000;
       if (attacker.code === 'SA-06' && attackerSide.damage.length >= 3) atkPower += 5000;
       if (attacker.code === 'ZF-06' && attackerSide.soul.length >= 2) atkPower += 3000;
+      if (attacker.code === 'ZF-13' && attackerSide.soul.length >= 3) atkPower += 4000;
+      if (attacker.code === 'GG-06' && attackerSide.circles.vc && getUnitPower(attackerSide.circles.vc) >= 14000) atkPower += 4000;
+      if (attacker.code === 'GG-13' && attackerSide.circles.vc && getUnitPower(attackerSide.circles.vc) >= 14000) atkPower += 3000;
+      if (attacker.code === 'AG-06' && attackerSide.soul.length >= 3) atkPower += 3000;
+      if (attacker.code === 'AG-13' && attackerSide.soul.length >= 4) atkPower += 4000;
+      if (attacker.code === 'SG-06' && getAvailableCB(attackerSide) >= 2) atkPower += 3000;
+      if (attacker.code === 'SG-13') {
+        const enemyRCs = ['fl', 'fr', 'bl', 'bc', 'br'].filter((k) => defenderSide.circles[k]).length;
+        if (enemyRCs <= 2) atkPower += 4000;
+      }
 
       // Check Back-Row Boost
       const backKey = getBackCircleForFront(attackerCircle);
@@ -2112,13 +2814,18 @@
           soulCharge(attackerSideKey, 1);
           if (attackerSide.soul.length >= 3) boostPower += 2000;
         }
-        if (booster.code === 'WG-01' && attackerSide.damage.length >= 3) boostPower += 3000;
+        if (['WG-01', 'GG-12'].includes(booster.code) && attackerSide.damage.length >= 3) boostPower += 3000;
         if (booster.code === 'SA-01' && attackerCircle === 'vc') boostPower += 2000;
         if (booster.code === 'SA-02' && attackerSide.damage.length >= 3) boostPower += 3000;
         if (booster.code === 'ZF-01') {
           const allyFronts = ['fl', 'vc', 'fr'].filter((k) => attackerSide.circles[k]).length;
           if (allyFronts === 3) boostPower += 2000;
         }
+        if (booster.code === 'GG-01' && atkPower >= 11000) boostPower += 3000;
+        if (booster.code === 'AG-01' && attackerCircle === 'vc' && attackerSide.hand.length <= 3) drawCards(attackerSideKey, 1);
+        if (booster.code === 'AG-12' && attackerSide.soul.length >= 3) boostPower += 2000;
+        if (booster.code === 'SG-01' && attackerCircle === 'vc' && getAvailableCB(attackerSide) === 0) counterCharge(attackerSide, 1);
+        if (booster.code === 'SG-12' && defenderSide.circles.vc) defenderSide.circles.vc.tempPower -= 2000;
       }
 
       const totalAtkPower = atkPower + boostPower;
@@ -2265,7 +2972,13 @@
           selectedIntercepts.forEach((k) => {
             const u = GameState.player.circles[k];
             if (u) {
-              totalShield += u.code === 'CB-05' && GameState.player.soul.length >= 2 ? 10000 : 7000;
+              const extraShield =
+                u.code === 'CB-05' && GameState.player.soul.length >= 2
+                  ? 10000
+                  : ['GG-05', 'AG-05'].includes(u.code)
+                  ? 8000
+                  : 7000;
+              totalShield += extraShield;
               GameState.player.drop.push(u);
               GameState.player.circles[k] = null;
             }
@@ -2287,9 +3000,10 @@
             if (sent) {
               if (sent.code === 'EF-04' && GameState.player.damage.length >= 3) drawCards('player', 1);
               if (sent.code === 'ZN-04' && GameState.ai.circles.vc) GameState.ai.circles.vc.tempPower -= 3000;
-              if (sent.code === 'CB-04') soulCharge('player', 1);
-              if (sent.code === 'WG-04' && GameState.player.circles.vc) GameState.player.circles.vc.tempPower += 3000;
+              if (sent.code === 'CB-04' || sent.code === 'AG-04') soulCharge('player', 1);
+              if ((sent.code === 'WG-04' || sent.code === 'GG-04') && GameState.player.circles.vc) GameState.player.circles.vc.tempPower += 3000;
               if (sent.code === 'SA-04') drawCards('player', 1);
+              if (sent.code === 'SG-04') counterCharge(GameState.player, 1);
               if (sent.code === 'ZF-04') {
                 for (const bk of ['bl', 'bc', 'br']) {
                   if (GameState.ai.circles[bk]) {
